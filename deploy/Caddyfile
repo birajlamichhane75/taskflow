@@ -1,0 +1,8 @@
+{$TASKFLOW_DOMAIN} {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy same-origin
+    }
+    reverse_proxy web:80
+}

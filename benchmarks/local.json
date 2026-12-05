@@ -1,0 +1,98 @@
+{
+  "recorded_at_utc": "2026-12-05T23:58:49.061744+00:00",
+  "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "visible_logical_cpus": 3,
+  "comparisons": [
+    {
+      "one": {
+        "jobs": 24,
+        "workers": 1,
+        "recovered": 0,
+        "duration_ms": 220,
+        "elapsed_seconds": 5.417,
+        "jobs_per_second": 4.43
+      },
+      "four": {
+        "jobs": 24,
+        "workers": 4,
+        "recovered": 0,
+        "duration_ms": 220,
+        "elapsed_seconds": 1.412,
+        "jobs_per_second": 16.99
+      }
+    },
+    {
+      "one": {
+        "jobs": 24,
+        "workers": 1,
+        "recovered": 0,
+        "duration_ms": 220,
+        "elapsed_seconds": 5.431,
+        "jobs_per_second": 4.42
+      },
+      "four": {
+        "jobs": 24,
+        "workers": 4,
+        "recovered": 0,
+        "duration_ms": 220,
+        "elapsed_seconds": 1.397,
+        "jobs_per_second": 17.18
+      }
+    },
+    {
+      "one": {
+        "jobs": 24,
+        "workers": 1,
+        "recovered": 0,
+        "duration_ms": 220,
+        "elapsed_seconds": 5.427,
+        "jobs_per_second": 4.42
+      },
+      "four": {
+        "jobs": 24,
+        "workers": 4,
+        "recovered": 0,
+        "duration_ms": 220,
+        "elapsed_seconds": 1.364,
+        "jobs_per_second": 17.59
+      }
+    }
+  ],
+  "recoveries": [
+    {
+      "jobs": 1,
+      "workers": 1,
+      "recovered": 1,
+      "duration_ms": 1800,
+      "elapsed_seconds": 11.866,
+      "jobs_per_second": 0.08,
+      "seconds_after_kill": 11.852
+    },
+    {
+      "jobs": 1,
+      "workers": 1,
+      "recovered": 1,
+      "duration_ms": 1800,
+      "elapsed_seconds": 11.828,
+      "jobs_per_second": 0.08,
+      "seconds_after_kill": 11.805
+    },
+    {
+      "jobs": 1,
+      "workers": 1,
+      "recovered": 1,
+      "duration_ms": 1800,
+      "elapsed_seconds": 11.857,
+      "jobs_per_second": 0.08,
+      "seconds_after_kill": 11.849
+    }
+  ],
+  "summary": {
+    "median_one_worker_jobs_per_second": 4.42,
+    "median_four_worker_jobs_per_second": 17.18,
+    "median_throughput_ratio": 3.89,
+    "recovered_jobs": 3,
+    "abandoned_jobs": 3,
+    "median_seconds_after_kill": 11.849
+  }
+}
