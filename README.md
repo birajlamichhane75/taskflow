@@ -149,11 +149,11 @@ The dashboard used the production build through a local HTTP proxy.
 
 | Measurement | Result |
 | --- | --- |
-| One worker median throughput | 4.42 jobs/s |
-| Four workers median throughput | 17.18 jobs/s |
-| Ratio of median throughputs | 3.89× |
+| One worker median throughput | 4.44 jobs/s |
+| Four workers median throughput | 17.62 jobs/s |
+| Ratio of median throughputs | 3.97× |
 | Abandoned jobs recovered | 3 of 3 |
-| Median time from worker exit to completion | 11.849 seconds |
+| Median time from worker exit to completion | 11.803 seconds |
 
 See [raw results](benchmarks/local.json) for per-run throughput and recovery times.
 

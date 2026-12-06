@@ -1,5 +1,5 @@
 {
-  "recorded_at_utc": "2026-12-05T23:58:49.061744+00:00",
+  "recorded_at_utc": "2026-12-06T00:11:35.621617+00:00",
   "client_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
   "visible_logical_cpus": 3,
   "comparisons": [
@@ -9,16 +9,16 @@
         "workers": 1,
         "recovered": 0,
         "duration_ms": 220,
-        "elapsed_seconds": 5.417,
-        "jobs_per_second": 4.43
+        "elapsed_seconds": 5.406,
+        "jobs_per_second": 4.44
       },
       "four": {
         "jobs": 24,
         "workers": 4,
         "recovered": 0,
         "duration_ms": 220,
-        "elapsed_seconds": 1.412,
-        "jobs_per_second": 16.99
+        "elapsed_seconds": 1.37,
+        "jobs_per_second": 17.52
       }
     },
     {
@@ -27,7 +27,7 @@
         "workers": 1,
         "recovered": 0,
         "duration_ms": 220,
-        "elapsed_seconds": 5.431,
+        "elapsed_seconds": 5.425,
         "jobs_per_second": 4.42
       },
       "four": {
@@ -35,8 +35,8 @@
         "workers": 4,
         "recovered": 0,
         "duration_ms": 220,
-        "elapsed_seconds": 1.397,
-        "jobs_per_second": 17.18
+        "elapsed_seconds": 1.362,
+        "jobs_per_second": 17.62
       }
     },
     {
@@ -45,16 +45,16 @@
         "workers": 1,
         "recovered": 0,
         "duration_ms": 220,
-        "elapsed_seconds": 5.427,
-        "jobs_per_second": 4.42
+        "elapsed_seconds": 5.394,
+        "jobs_per_second": 4.45
       },
       "four": {
         "jobs": 24,
         "workers": 4,
         "recovered": 0,
         "duration_ms": 220,
-        "elapsed_seconds": 1.364,
-        "jobs_per_second": 17.59
+        "elapsed_seconds": 1.362,
+        "jobs_per_second": 17.62
       }
     }
   ],
@@ -64,35 +64,35 @@
       "workers": 1,
       "recovered": 1,
       "duration_ms": 1800,
-      "elapsed_seconds": 11.866,
+      "elapsed_seconds": 11.844,
       "jobs_per_second": 0.08,
-      "seconds_after_kill": 11.852
+      "seconds_after_kill": 11.803
     },
     {
       "jobs": 1,
       "workers": 1,
       "recovered": 1,
       "duration_ms": 1800,
-      "elapsed_seconds": 11.828,
+      "elapsed_seconds": 11.838,
       "jobs_per_second": 0.08,
-      "seconds_after_kill": 11.805
+      "seconds_after_kill": 11.785
     },
     {
       "jobs": 1,
       "workers": 1,
       "recovered": 1,
       "duration_ms": 1800,
-      "elapsed_seconds": 11.857,
+      "elapsed_seconds": 11.856,
       "jobs_per_second": 0.08,
-      "seconds_after_kill": 11.849
+      "seconds_after_kill": 11.829
     }
   ],
   "summary": {
-    "median_one_worker_jobs_per_second": 4.42,
-    "median_four_worker_jobs_per_second": 17.18,
-    "median_throughput_ratio": 3.89,
+    "median_one_worker_jobs_per_second": 4.44,
+    "median_four_worker_jobs_per_second": 17.62,
+    "median_throughput_ratio": 3.97,
     "recovered_jobs": 3,
     "abandoned_jobs": 3,
-    "median_seconds_after_kill": 11.849
+    "median_seconds_after_kill": 11.803
   }
 }

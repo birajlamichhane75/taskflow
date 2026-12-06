@@ -1,6 +1,12 @@
 services:
+  postgres:
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a strong POSTGRES_PASSWORD in .env}
   web:
     ports: !reset []
+    networks: [default, ingress]
+    volumes:
+      - ./deploy/nginx-real-ip.conf:/etc/nginx/conf.d/real-ip.conf:ro
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
@@ -9,12 +15,20 @@ services:
     ports:
       - "80:80"
       - "443:443"
+    networks:
+      ingress:
+        ipv4_address: 172.30.233.2
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
       - caddy-config:/config
     depends_on:
       - web
+networks:
+  ingress:
+    ipam:
+      config:
+        - subnet: 172.30.233.0/29
 volumes:
   caddy-data:
   caddy-config:
