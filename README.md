@@ -161,6 +161,8 @@ See [raw results](benchmarks/local.json) for per-run throughput and recovery tim
 
 ### Vercel browser demo
 
+[Open the live browser demo](https://taskflow-demo-phi.vercel.app/).
+
 Deploy the repository with `frontend` as the Vercel project root. Its
 `vercel.json` selects the browser build. This edition runs the queue in the
 visitor’s tab and supports job submission, scheduling, retries, PNG thumbnails,
