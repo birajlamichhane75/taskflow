@@ -18,7 +18,13 @@ const labels: Record<Kind, string> = { simulate: 'Simulated workload', image: 'I
 const statusIcons = { pending: Clock3, processing: Zap, completed: Check, failed: CircleAlert }
 const initialMetrics: Metrics = { counts: {}, series: [], recoveries: 0, completed_last_minute: 0 }
 
+const browserMode = import.meta.env.MODE === 'browser'
+
 async function api<T>(path: string, options?: RequestInit): Promise<T> {
+  if (browserMode) {
+    const { browserRequest } = await import('./browserQueue')
+    return browserRequest(path, options) as T
+  }
   const response = await fetch('/api' + path, options)
   if (!response.ok) {
     const body = await response.json().catch(() => null)
@@ -117,10 +123,10 @@ function App() {
       <a className="brand" href="#overview" onClick={() => setView('overview')}><span className="brand-icon"><Layers3 size={23} /></span>TaskFlow</a>
       <nav aria-label="Dashboard sections">
         <div className="nav-title">WORKSPACE</div>
-        {links.map(({ id, label, icon: Icon }) => <a key={id} href={'#' + id} className={view === id ? 'selected' : ''} onClick={() => setView(id)}><Icon size={17} />{label}</a>)}
+        {links.filter(link => !browserMode || link.id !== 'lab').map(({ id, label, icon: Icon }) => <a key={id} href={'#' + id} className={view === id ? 'selected' : ''} onClick={() => setView(id)}><Icon size={17} />{label}</a>)}
       </nav>
       <div className="side-bottom">
-        <a href="/api/docs" target="_blank" rel="noreferrer"><Box size={17} />API reference <ArrowUpRight size={14} className="ml-auto" /></a>
+        <a href={browserMode ? 'https://github.com/birajlamichhane75/taskflow#rest-api' : '/api/docs'} target="_blank" rel="noreferrer"><Box size={17} />API reference <ArrowUpRight size={14} className="ml-auto" /></a>
         <div className="side-rule" />
         <span className="build">TASKFLOW <span>v1.0</span></span>
       </div>
@@ -128,7 +134,7 @@ function App() {
     <main id="overview">
       <header className="topbar">
         <div className="crumb"><span>Workspace</span><ChevronRight size={14} /><strong>{links.find(link => link.id === view)?.label}</strong></div>
-        <div className={`connection ${connection}`}><i />{connection === 'online' ? 'Live connection' : connection === 'connecting' ? 'Connecting' : 'Disconnected'}</div>
+        <div className={`connection ${connection}`}><i />{connection === 'online' ? (browserMode ? 'Browser session' : 'Live connection') : connection === 'connecting' ? 'Connecting' : 'Disconnected'}</div>
       </header>
       <div className="content">
         <section className="intro">
@@ -136,6 +142,7 @@ function App() {
           <button className="primary" onClick={() => setForm(true)}><Plus size={18} /> Submit jobs</button>
         </section>
 
+        {browserMode && <div className="notice">Browser demo. Jobs run in this tab and reset on reload. <a className="text-link" href="https://github.com/birajlamichhane75/taskflow#verified-local-results" target="_blank" rel="noreferrer">Distributed engine benchmarks <ArrowUpRight size={14} className="inline" /></a></div>}
         {notice && <div className="notice" role="status">{notice}<button aria-label="Dismiss notification" onClick={() => setNotice('')}><X size={17} /></button></div>}
 
         <section className="stat-grid" aria-label="Job status counts">
@@ -159,7 +166,7 @@ function App() {
           </section>
 
           <section className="card workers" id="workers">
-            <div className="card-head"><div><h2>Worker pool</h2><p>Active workers and assignments</p></div><span className="chip worker-count"><i />{workers.length} online</span></div>
+            <div className="card-head"><div><h2>{browserMode ? 'Browser slots' : 'Worker pool'}</h2><p>{browserMode ? 'Concurrent slots and assignments' : 'Active workers and assignments'}</p></div><span className="chip worker-count"><i />{workers.length} online</span></div>
             <div className="worker-list">
               {workers.length === 0 && <div className="empty"><Server size={25} /><span>No active workers</span></div>}
               {workers.map(worker => <div className="worker-row" key={worker.id}>
@@ -167,7 +174,7 @@ function App() {
                 <span className={worker.job_id ? 'busy' : 'idle'}>{worker.job_id ? 'Busy' : 'Idle'}</span>
               </div>)}
             </div>
-            <div className="worker-footer"><Radio size={15} />{metrics.recoveries} recovered attempts in the last 24h</div>
+            {!browserMode && <div className="worker-footer"><Radio size={15} />{metrics.recoveries} recovered attempts in the last 24h</div>}
           </section>
         </div>
 
@@ -189,7 +196,7 @@ function App() {
           {filteredTotal > 8 && <div className="pagination"><button disabled={page === 0} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page + 1}</span><button disabled={(page + 1) * 8 >= filteredTotal} onClick={() => setPage(page + 1)}>Next</button></div>}
         </section>
 
-        <section className="card lab" id="lab">
+        {!browserMode && <section className="card lab" id="lab">
           <div className="card-head"><div><div className="eyebrow"><FlaskConical size={15} /> ISOLATED EXPERIMENTS</div><h2>Demo lab</h2><p>Measure throughput or watch a job recover after its worker exits.</p></div></div>
           <div className="lab-actions">
             <div><Zap size={20} /><h3>Compare capacity</h3><p>Run the same 24 jobs on one worker and four workers.</p><button disabled={!demoEnabled || running || starting} onClick={() => startDemo('compare')}>Run comparison <ArrowUpRight size={15} /></button></div>
@@ -205,7 +212,7 @@ function App() {
             </div>}
             {trial.result?.recovery && <div className="result-grid"><div><span>Recovered</span><strong>{trial.result.recovery.recovered} / {trial.result.recovery.jobs}</strong></div><div><span>Time after worker exit</span><strong>{trial.result.recovery.seconds_after_kill}s</strong></div></div>}
           </div>}
-        </section>
+        </section>}
         <footer>TaskFlow <span>Distributed task processing engine</span></footer>
       </div>
     </main>

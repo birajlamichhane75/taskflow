@@ -159,6 +159,16 @@ See [raw results](benchmarks/local.json) for per-run throughput and recovery tim
 
 ## Deploy
 
+### Vercel browser demo
+
+Deploy the repository with `frontend` as the Vercel project root. Its
+`vercel.json` selects the browser build. This edition runs the queue in the
+visitor’s tab and supports job submission, scheduling, retries, PNG thumbnails,
+and CSV reports. Reloading clears the session. The separate Docker deployment
+runs the distributed engine, durable storage, and worker-failure experiments.
+
+### Distributed deployment
+
 The [EC2 deployment guide](deploy/README.md) includes the single-host
 Compose configuration, Caddy HTTPS setup, network access, and updates.
 To publish from the initialized repository, create an empty GitHub repository,
